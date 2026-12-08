@@ -1,0 +1,16 @@
+﻿# Rust / Cargo (en cualquier subcarpeta)
+target/
+**/target/
+**/*.rs.bk
+*.pdb
+
+# Configuraciones locales y binarios pesados
+config.json
+*.exe
+!crimson.ico
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

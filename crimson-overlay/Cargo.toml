@@ -1,0 +1,21 @@
+[package]
+name = "crimson-overlay"
+version = "0.1.0"
+edition = "2021"
+description = "In-game F1 overlay for GTA 6 (Crimson)"
+
+[lib]
+name = "crimson_overlay"
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
+] }
+parking_lot = "0.12"
+anyhow = "1.0"
+tracing = "0.1"

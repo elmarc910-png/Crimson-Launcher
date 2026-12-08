@@ -1,0 +1,40 @@
+﻿[package]
+name = "crimson-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Native Crimson engine for direct PE64/DLL execution of Xbox Scarlett binaries"
+
+[build-dependencies]
+winres = { version = "0.1" }
+
+[dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_Security",
+    "Win32_System_SystemServices",
+] }
+object = "0.35"
+blake3 = "1.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[lib]
+name = "crimson_engine"
+path = "src/lib.rs"
+
+[[bin]]
+name = "crimson"
+path = "src/main.rs"
+
+[[bin]]
+name = "check_imports"
+path = "src/check_imports.rs"
